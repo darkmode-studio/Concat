@@ -121,7 +121,7 @@ fun MusicHubSheet(
                 val result = extractAudioFromVideo(context, uri)
                 busyMessage = null
                 result.onSuccess { outFile ->
-                    model.placeSound(outFile.absolutePath, ui.playhead, "Extracted Audio")
+                    model.placeSound(outFile.absolutePath, ui.position, "Extracted Audio")
                     onDismiss()
                 }.onFailure { err ->
                     errorMessage = err.message ?: "Could not extract audio from this video."
@@ -310,7 +310,7 @@ fun MusicHubSheet(
                                             val file = downloadCatalogAudio(context, item)
                                             busyMessage = null
                                             file.onSuccess { audioFile ->
-                                                model.placeSound(audioFile.absolutePath, ui.playhead, item.title)
+                                                model.placeSound(audioFile.absolutePath, ui.position, item.title)
                                                 onDismiss()
                                             }.onFailure {
                                                 errorMessage = it.message ?: "Download failed."
