@@ -4,12 +4,16 @@
 package app.concat.editor
 
 import android.content.Context
+import android.content.Intent
+import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.view.WindowManager
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -29,7 +33,15 @@ import kotlinx.coroutines.launch
 
 /** Three screens: the projects, the editor on one of them, and settings. */
 class MainActivity : ComponentActivity() {
+    private val incomingShare = mutableStateOf<Uri?>(null)
+
     override fun attachBaseContext(newBase: Context) = super.attachBaseContext(AppLanguage.wrap(newBase))
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        extractSharedUri(intent)?.let { incomingShare.value = it }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         // Light bar icons over the dark theme, whatever the phone's own setting.
@@ -38,6 +50,9 @@ class MainActivity : ComponentActivity() {
             navigationBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT),
         )
         super.onCreate(savedInstanceState)
+        if (savedInstanceState == null) {
+            incomingShare.value = extractSharedUri(intent)
+        }
         // For a run driven over adb: --es open <project folder> [--es tool captions|speech]
         val opening = intent.getStringExtra("open")
         val openingTool = intent.getStringExtra("tool")
@@ -66,6 +81,21 @@ class MainActivity : ComponentActivity() {
                 // A new editor each time a project opens, even the same one again.
                 var session by rememberSaveable { mutableIntStateOf(0) }
                 var settings by rememberSaveable { mutableStateOf(false) }
+                val sharedUri by incomingShare
+
+                LaunchedEffect(sharedUri, open) {
+                    if (sharedUri != null && open == null) {
+                        runCatching {
+                            val title = "Reel " + (System.currentTimeMillis() % 10000)
+                            concat.api.createProject(concat.projectsDir.absolutePath, title, 1080, 1920, 30)
+                        }.onSuccess { createdPath ->
+                            session += 1
+                            settings = false
+                            open = createdPath
+                        }
+                    }
+                }
+
                 val path = open
                 if (path == null && settings) {
                     SettingsScreen(onBack = { settings = false })
@@ -79,12 +109,29 @@ class MainActivity : ComponentActivity() {
                         onSettings = { settings = true },
                     )
                 } else {
-                    EditorScreen(path, session, onClosed = {
-                        open = null
-                        tool = null
-                    }, startTool = tool)
+                    EditorScreen(
+                        path = path,
+                        session = session,
+                        onClosed = {
+                            open = null
+                            tool = null
+                        },
+                        startTool = tool,
+                        sharedUri = sharedUri,
+                        onSharedHandled = { incomingShare.value = null },
+                    )
                 }
             }
+        }
+    }
+
+    @Suppress("DEPRECATION")
+    private fun extractSharedUri(intent: Intent?): Uri? {
+        if (intent?.action != Intent.ACTION_SEND) return null
+        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            intent.getParcelableExtra(Intent.EXTRA_STREAM, Uri::class.java)
+        } else {
+            intent.getParcelableExtra(Intent.EXTRA_STREAM)
         }
     }
 }

@@ -125,7 +125,7 @@ private class Tool(val icon: ImageVector, val label: String, val enabled: Boolea
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun EditorScreen(path: String, session: Int, onClosed: () -> Unit, startTool: String? = null) {
+fun EditorScreen(path: String, session: Int, onClosed: () -> Unit, startTool: String? = null, sharedUri: android.net.Uri? = null, onSharedHandled: () -> Unit = {}) {
     val application = LocalContext.current.applicationContext as Application
     val model: EditorViewModel = viewModel(
         key = "$path#$session",
@@ -140,6 +140,14 @@ fun EditorScreen(path: String, session: Int, onClosed: () -> Unit, startTool: St
         key = "$path#$session#speech",
         factory = viewModelFactory { initializer { SpeechViewModel(application, path) } },
     )
+    LaunchedEffect(sharedUri) {
+        if (sharedUri != null) {
+            val mime = application.contentResolver.getType(sharedUri) ?: ""
+            model.import(listOf(sharedUri), audio = mime.startsWith("audio/"))
+            onSharedHandled()
+        }
+    }
+
     val voiceover: VoiceoverViewModel = viewModel(
         key = "$path#$session#voiceover",
         factory = viewModelFactory { initializer { VoiceoverViewModel(application) } },

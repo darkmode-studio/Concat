@@ -1,6 +1,282 @@
 {
   "version": 1,
-  "description": "Royalty-free / CC0 music and sound effects catalog for ReelCut. Add entries with direct .m4a, .mp3, or .wav URLs.",
-  "categories": ["Reels Beats", "Lo-Fi", "Cinematic", "SFX"],
-  "items": []
+  "license": "CC0-1.0",
+  "categories": [
+    "Reels Beats",
+    "Lo-Fi",
+    "Cinematic",
+    "SFX"
+  ],
+  "items": [
+    {
+      "id": "power_of_the_beat",
+      "title": "Power of the Beat",
+      "category": "Reels Beats",
+      "durationSec": 108,
+      "bpm": 124,
+      "license": "CC0 1.0",
+      "url": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/main/sounds/soundkit/music-beds/power-of-the-beat.mp3"
+    },
+    {
+      "id": "techno_drive",
+      "title": "Techno Drive",
+      "category": "Reels Beats",
+      "durationSec": 75,
+      "bpm": 130,
+      "license": "CC0 1.0",
+      "url": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/main/sounds/soundkit/music-beds/techno-drive.mp3"
+    },
+    {
+      "id": "now_thats_automation",
+      "title": "Now That's Automation",
+      "category": "Reels Beats",
+      "durationSec": 48,
+      "bpm": 118,
+      "license": "CC0 1.0",
+      "url": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/main/sounds/soundkit/music-beds/now-thats-automation.mp3"
+    },
+    {
+      "id": "cyberpunk_moonlight",
+      "title": "Cyberpunk Moonlight Sonata",
+      "category": "Reels Beats",
+      "durationSec": 78,
+      "bpm": 122,
+      "license": "CC0 1.0",
+      "url": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/main/sounds/soundkit/music-beds/cyberpunk-moonlight-sonata.mp3"
+    },
+    {
+      "id": "happy_adventure",
+      "title": "Happy Adventure",
+      "category": "Reels Beats",
+      "durationSec": 31,
+      "bpm": 120,
+      "license": "CC0 1.0",
+      "url": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/main/sounds/soundkit/music-beds/happy-adventure.mp3"
+    },
+    {
+      "id": "insistent",
+      "title": "Insistent Pulse",
+      "category": "Reels Beats",
+      "durationSec": 86,
+      "bpm": 126,
+      "license": "CC0 1.0",
+      "url": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/main/sounds/soundkit/music-beds/insistent.mp3"
+    },
+    {
+      "id": "casual_afternoon",
+      "title": "Casual Afternoon",
+      "category": "Lo-Fi",
+      "durationSec": 59,
+      "bpm": 85,
+      "license": "CC0 1.0",
+      "url": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/main/sounds/soundkit/music-beds/casual-afternoon.mp3"
+    },
+    {
+      "id": "at_home",
+      "title": "At Home",
+      "category": "Lo-Fi",
+      "durationSec": 50,
+      "bpm": 80,
+      "license": "CC0 1.0",
+      "url": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/main/sounds/soundkit/music-beds/at-home.mp3"
+    },
+    {
+      "id": "summer_memories",
+      "title": "Summer Memories",
+      "category": "Lo-Fi",
+      "durationSec": 44,
+      "bpm": 88,
+      "license": "CC0 1.0",
+      "url": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/main/sounds/soundkit/music-beds/summer-memories.mp3"
+    },
+    {
+      "id": "peaceful_days",
+      "title": "Peaceful Days",
+      "category": "Lo-Fi",
+      "durationSec": 43,
+      "bpm": 78,
+      "license": "CC0 1.0",
+      "url": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/main/sounds/soundkit/music-beds/peaceful-days.mp3"
+    },
+    {
+      "id": "sand_castles",
+      "title": "Sand Castles",
+      "category": "Lo-Fi",
+      "durationSec": 47,
+      "bpm": 82,
+      "license": "CC0 1.0",
+      "url": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/main/sounds/soundkit/music-beds/sand-castles.mp3"
+    },
+    {
+      "id": "where_was_i",
+      "title": "Where Was I",
+      "category": "Lo-Fi",
+      "durationSec": 45,
+      "bpm": 84,
+      "license": "CC0 1.0",
+      "url": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/main/sounds/soundkit/music-beds/where-was-i.mp3"
+    },
+    {
+      "id": "cinematic_synth_pad",
+      "title": "Cinematic Synth Pad",
+      "category": "Cinematic",
+      "durationSec": 36,
+      "bpm": null,
+      "license": "CC0 1.0",
+      "url": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/main/sounds/soundkit/music-beds/cinematic-synth-pad.mp3"
+    },
+    {
+      "id": "emotional_piano",
+      "title": "Emotional Piano",
+      "category": "Cinematic",
+      "durationSec": 51,
+      "bpm": null,
+      "license": "CC0 1.0",
+      "url": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/main/sounds/soundkit/music-beds/emotional-piano.mp3"
+    },
+    {
+      "id": "ambient_arp_pad",
+      "title": "Ambient Arp Pad",
+      "category": "Cinematic",
+      "durationSec": 18,
+      "bpm": null,
+      "license": "CC0 1.0",
+      "url": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/main/sounds/soundkit/music-beds/ambient-arp-pad.mp3"
+    },
+    {
+      "id": "first_light_particles",
+      "title": "First Light Particles",
+      "category": "Cinematic",
+      "durationSec": 88,
+      "bpm": null,
+      "license": "CC0 1.0",
+      "url": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/main/sounds/soundkit/music-beds/first-light-particles.mp3"
+    },
+    {
+      "id": "orchestral_ending",
+      "title": "Orchestral Ending",
+      "category": "Cinematic",
+      "durationSec": 97,
+      "bpm": null,
+      "license": "CC0 1.0",
+      "url": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/main/sounds/soundkit/music-beds/orchestral-ending.mp3"
+    },
+    {
+      "id": "observing_the_star",
+      "title": "Observing the Star",
+      "category": "Cinematic",
+      "durationSec": 90,
+      "bpm": null,
+      "license": "CC0 1.0",
+      "url": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/main/sounds/soundkit/music-beds/observing-the-star.mp3"
+    },
+    {
+      "id": "sfx_whoosh_fast_hard",
+      "title": "Whoosh Fast Hard",
+      "category": "SFX",
+      "durationSec": 1,
+      "bpm": null,
+      "license": "CC0 1.0",
+      "url": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/main/sounds/sfx-kit/whooshes/whoosh-fast-hard.wav"
+    },
+    {
+      "id": "sfx_whoosh_fast_medium",
+      "title": "Whoosh Fast Medium",
+      "category": "SFX",
+      "durationSec": 1,
+      "bpm": null,
+      "license": "CC0 1.0",
+      "url": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/main/sounds/sfx-kit/whooshes/whoosh-fast-medium.wav"
+    },
+    {
+      "id": "sfx_cc_whoosh_q",
+      "title": "Quick Whoosh",
+      "category": "SFX",
+      "durationSec": 1,
+      "bpm": null,
+      "license": "CC0 1.0",
+      "url": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/main/sounds/cc0-motion/cc_whoosh_q.wav"
+    },
+    {
+      "id": "sfx_cc_pop_in",
+      "title": "Pop In",
+      "category": "SFX",
+      "durationSec": 1,
+      "bpm": null,
+      "license": "CC0 1.0",
+      "url": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/main/sounds/cc0-motion/cc_pop_in.wav"
+    },
+    {
+      "id": "sfx_cc_pop_s",
+      "title": "Soft Pop",
+      "category": "SFX",
+      "durationSec": 1,
+      "bpm": null,
+      "license": "CC0 1.0",
+      "url": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/main/sounds/cc0-motion/cc_pop_s.wav"
+    },
+    {
+      "id": "sfx_cc_slam",
+      "title": "Motion Slam",
+      "category": "SFX",
+      "durationSec": 1,
+      "bpm": null,
+      "license": "CC0 1.0",
+      "url": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/main/sounds/cc0-motion/cc_slam.wav"
+    },
+    {
+      "id": "sfx_cc_chop",
+      "title": "Chop Cut",
+      "category": "SFX",
+      "durationSec": 1,
+      "bpm": null,
+      "license": "CC0 1.0",
+      "url": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/main/sounds/cc0-motion/cc_chop.wav"
+    },
+    {
+      "id": "sfx_cc_tick",
+      "title": "UI Tick",
+      "category": "SFX",
+      "durationSec": 1,
+      "bpm": null,
+      "license": "CC0 1.0",
+      "url": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/main/sounds/cc0-motion/cc_tick.wav"
+    },
+    {
+      "id": "sfx_cinematic_drum_big",
+      "title": "Cinematic Drum Hit",
+      "category": "SFX",
+      "durationSec": 3,
+      "bpm": null,
+      "license": "CC0 1.0",
+      "url": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/main/sounds/sfx-kit/cinematic-hits/cinematic-drum-big.wav"
+    },
+    {
+      "id": "sfx_cinematic_slam_big",
+      "title": "Cinematic Slam",
+      "category": "SFX",
+      "durationSec": 3,
+      "bpm": null,
+      "license": "CC0 1.0",
+      "url": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/main/sounds/sfx-kit/cinematic-hits/cinematic-slam-big.wav"
+    },
+    {
+      "id": "sfx_faller_1s_soft",
+      "title": "Faller 1s Soft",
+      "category": "SFX",
+      "durationSec": 1,
+      "bpm": null,
+      "license": "CC0 1.0",
+      "url": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/main/sounds/sfx-kit/risers-and-fallers/faller-1s-soft.wav"
+    },
+    {
+      "id": "sfx_faller_2s_strong",
+      "title": "Faller 2s Strong",
+      "category": "SFX",
+      "durationSec": 2,
+      "bpm": null,
+      "license": "CC0 1.0",
+      "url": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/main/sounds/sfx-kit/risers-and-fallers/faller-2s-strong.wav"
+    }
+  ]
 }
