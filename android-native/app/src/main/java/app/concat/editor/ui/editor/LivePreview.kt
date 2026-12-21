@@ -404,9 +404,9 @@ private fun FallbackSwatch(pkg: PackageInfo, key: String) {
     ) {
         Icon(
             imageVector = when {
-                "filter" in pkg.kind -> ConcatIcons.Sparkles
-                "transition" in pkg.kind -> ConcatIcons.Layers
-                else -> ConcatIcons.SlidersHorizontal
+                "filter" in pkg.kind -> ConcatIcons.Filter
+                "transition" in pkg.kind -> ConcatIcons.Transition
+                else -> ConcatIcons.Sparkle
             },
             contentDescription = null,
             tint = Color.White.copy(alpha = 0.9f),
