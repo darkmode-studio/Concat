@@ -135,6 +135,7 @@ fun CatalogueSheet(shelf: Shelf, catalogue: CatalogueViewModel, editor: EditorVi
     var query by remember { mutableStateOf("") }
     var category by remember { mutableStateOf<String?>(null) }
     LaunchedEffect(Unit) { catalogue.load() }
+    val previewFrame = rememberPreviewFrame(editor.path, editorUi.position)
 
     val offered = state.packages.filter { it.kind in kinds }
     val shown = offered.filter { pkg ->
@@ -177,7 +178,7 @@ fun CatalogueSheet(shelf: Shelf, catalogue: CatalogueViewModel, editor: EditorVi
                             Text(group, color = Palette.muted, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(top = 6.dp))
                         }
                         items(packages, key = { it.id }) { pkg ->
-                            PackageTile(pkg, enabled = clip != null || shelf == Shelf.Transitions) {
+                            PackageTile(pkg, frame = previewFrame, enabled = clip != null || shelf == Shelf.Transitions) {
                                 editor.applyPackage(pkg.kind, pkg.id, pkg.name)
                                 if (pkg.params.any { it.sliderable }) tab = 1
                             }
@@ -193,20 +194,13 @@ fun CatalogueSheet(shelf: Shelf, catalogue: CatalogueViewModel, editor: EditorVi
 }
 
 @Composable
-private fun PackageTile(pkg: PackageInfo, enabled: Boolean, onClick: () -> Unit) {
-    val hue = (pkg.id.hashCode() and 0xff) * 360f / 256f
+private fun PackageTile(pkg: PackageInfo, frame: androidx.compose.ui.graphics.ImageBitmap?, enabled: Boolean, onClick: () -> Unit) {
     Column(
-        Modifier.clip(RoundedCornerShape(10.dp)).clickable(enabled = enabled, onClick = onClick).padding(4.dp),
+        Modifier.clip(RoundedCornerShape(14.dp)).clickable(enabled = enabled, onClick = onClick).padding(3.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Box(
-            Modifier.fillMaxWidth().aspectRatio(1f).clip(RoundedCornerShape(10.dp))
-                .background(Color.hsv(hue, 0.45f, if (enabled) 0.55f else 0.3f)),
-            contentAlignment = Alignment.Center,
-        ) {
-            Text(pkg.name.take(2), color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Bold)
-        }
-        Spacer(Modifier.height(4.dp))
+        LivePackagePreview(pkg = pkg, frame = frame, enabled = enabled)
+        Spacer(Modifier.height(5.dp))
         Text(pkg.name, color = Palette.text, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)
     }
 }
