@@ -1,5 +1,8 @@
 name: Build for phones
 
+permissions:
+  contents: write
+
 # Builds Concat for Android and uploads the app, named like the desktop
 # bundles from build-app.yml:
 #
