@@ -245,7 +245,7 @@ jobs:
       # the keystore's, which is what a key made with the keystore has).
       # A prompt on a runner is a step that waits for its timeout.
       - name: Sign with the repository's key
-        if: inputs.sign && matrix.ship
+        if: (inputs.sign || (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch') && matrix.ship
         timeout-minutes: 10
         env:
           KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE }}
@@ -375,7 +375,7 @@ jobs:
           if-no-files-found: error
 
       - name: Publish ci-latest release APK
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && matrix.ship
+        if: ((github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch') && matrix.ship
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ci-latest
