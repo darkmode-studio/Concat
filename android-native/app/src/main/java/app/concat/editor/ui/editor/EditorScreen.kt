@@ -781,7 +781,7 @@ private fun SlowerPreviewNote(modifier: Modifier) {
             .background(Color.Black.copy(alpha = 0.6f), RoundedCornerShape(6.dp))
             .padding(horizontal = 8.dp, vertical = 4.dp),
         style = ConcatType.caption,
-        color = ConcatColors.fgMuted,
+        color = Color.White,
     )
 }
 
