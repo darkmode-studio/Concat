@@ -473,7 +473,7 @@ private fun ProjectTile(card: ProjectCard, onOpen: () -> Unit, onRename: () -> U
                 Box(
                     Modifier.fillMaxSize().background(ConcatColors.launchRaised),
                     contentAlignment = Alignment.Center,
-                ) { ConcatIcon(ConcatIcons.Film, tint = Color.White.copy(alpha = 0.5f), size = 28.dp) }
+                ) { ConcatIcon(ConcatIcons.Film, tint = ConcatColors.fgMuted.copy(alpha = 0.6f), size = 28.dp) }
             }
             card.duration?.let {
                 Text(
@@ -491,8 +491,14 @@ private fun ProjectTile(card: ProjectCard, onOpen: () -> Unit, onRename: () -> U
                 modifier = Modifier.align(Alignment.TopStart).padding(Spacing.sm)
                     .clip(RoundedCornerShape(Radii.xs)).background(Color.Black.copy(alpha = 0.45f)).padding(horizontal = 5.dp, vertical = 2.dp),
             )
-            Box(Modifier.align(Alignment.TopEnd)) {
-                IconAction(ConcatIcons.More, stringResource(R.string.trackHeader_more), { menu = true }, tint = Color.White, size = 18.dp, box = 36.dp)
+            Box(
+                Modifier
+                    .align(Alignment.TopEnd)
+                    .padding(Spacing.xs)
+                    .clip(RoundedCornerShape(Radii.sm))
+                    .background(Color.Black.copy(alpha = 0.45f)),
+            ) {
+                IconAction(ConcatIcons.More, stringResource(R.string.trackHeader_more), { menu = true }, tint = Color.White, size = 18.dp, box = 32.dp)
                 DropdownMenu(expanded = menu, onDismissRequest = { menu = false }, containerColor = ConcatColors.launchRaised) {
                     DropdownMenuItem(text = { Text(stringResource(R.string.phoneCommon_rename)) }, leadingIcon = { ConcatIcon(ConcatIcons.TextMark, size = 18.dp) }, onClick = {
                         menu = false
