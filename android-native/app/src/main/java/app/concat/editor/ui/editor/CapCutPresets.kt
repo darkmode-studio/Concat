@@ -188,7 +188,7 @@ object CapCutPresets {
             id = "clean_white",
             label = "Clean White",
             textColor = Color(0xFFFFFFFF),
-            highlightColor = Color(0xFFC8FF4C),
+            highlightColor = Color(0xFF9EE5CE),
             strokeColor = Color(0xCC000000),
             strokeWidthSp = 2.0f,
             plateColor = Color(0x00000000),
