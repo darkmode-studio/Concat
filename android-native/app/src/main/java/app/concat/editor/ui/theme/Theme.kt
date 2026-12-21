@@ -12,7 +12,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Shapes
 import androidx.compose.material3.Typography
-import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
@@ -25,56 +25,56 @@ import app.concat.editor.R
 import app.concat.editor.api.ClipKind
 
 /*
- * Concat's identity on the phone: the desktop's dark theme
- * (src/crates/concat/ui/theme/dark.slint) as Compose tokens. One accent,
- * lime, for every primary action, the selection and the playhead.
+ * ReelCut's tactile light studio theme:
+ * Warm off-white clay canvas, soft mint primary actions, and warm stone gray
+ * secondary controls with generous rounded radii.
  */
 
-/** Surfaces, text, accent and status: dark.slint's values. */
+/** Surfaces, text, mint accent, and soft semantic status alerts. */
 object ConcatColors {
-    val page = Color(0xFF0E0E10)
-    val launchPanel = Color(0xFF161619)
-    val launchRaised = Color(0xFF1E1E22)
-    val launchField = Color(0xFF26262B)
-    val fieldActive = Color(0xFF313138)
-    val panel = Color(0xFF212123)
-    val raised = Color(0xFF2B2B2E)
-    val well = Color(0xFF19191B)
-    val line = Color(0x1AFFFFFF)
-    val lineStrong = Color(0x33FFFFFF)
+    val page = Color(0xFFEFECE6)           // Warm off-white canvas
+    val launchPanel = Color(0xFFF8F6F2)    // Soft clay sheet/card surface
+    val launchRaised = Color(0xFFFFFFFF)   // Level 1 elevated white card
+    val launchField = Color(0xFFE6E3DC)    // Recessed input / pill track
+    val fieldActive = Color(0xFFDAD6CE)    // Pressed / active stone pill
+    val panel = Color(0xFFF3F0EA)          // Bottom sheets & tool panels
+    val raised = Color(0xFFE3DFD7)         // Secondary warm stone surface
+    val well = Color(0xFFEAE6DE)           // Recessed timeline / input well
+    val line = Color(0x1F232320)           // Subtle warm stone divider
+    val lineStrong = Color(0x40232320)     // Defined stone rim border
 
-    val fg = Color(0xFFF5F5F7)
-    val fgMuted = Color(0xFFA1A1A6)
-    val fgDim = Color(0xFF6E6E73)
-    val fgHot = Color(0xFFFFFFFF)
+    val fg = Color(0xFF232320)             // Primary deep charcoal ink
+    val fgMuted = Color(0xFF5F5C55)        // Muted warm slate text
+    val fgDim = Color(0xFF87837A)          // Secondary stone caption ink
+    val fgHot = Color(0xFF141412)          // High-contrast ink
 
-    val accent = Color(0xFFCBF53F)
-    val accentHover = Color(0xFFD9FF63)
-    val accentSoft = Color(0x33CBF53F)
-    /** Ink on the accent: text and icons on a lime button. */
-    val onAccent = Color(0xFF15220A)
+    val accent = Color(0xFF9EE5CE)         // Soft mint primary
+    val accentHover = Color(0xFFB5EEDB)    // Lighter mint highlight
+    val accentSoft = Color(0xFFDDF6ED)     // Soft mint wash / selected tint
+    /** Ink on the mint accent: deep forest charcoal for crisp legibility. */
+    val onAccent = Color(0xFF103429)
 
-    val green = Color(0xFF30D158)
-    val warn = Color(0xFFFFB340)
-    val danger = Color(0xFFFF453A)
-    val meterLow = Color(0xFF34C759)
-    val meterMid = Color(0xFFFFD60A)
-    val meterHigh = Color(0xFFFF453A)
+    val green = Color(0xFF4BB892)          // Success mint-emerald
+    val warn = Color(0xFFD9B226)           // Soft warm yellow alert
+    val danger = Color(0xFFD9645C)         // Soft coral error alert
+    val meterLow = Color(0xFF4BB892)
+    val meterMid = Color(0xFFE8C84A)
+    val meterHigh = Color(0xFFD9645C)
 }
 
-/** A clip kind's colour and the darker well its body sits in. */
+/** A clip kind's colour and the softer well its body sits in. */
 data class KindColor(val color: Color, val well: Color)
 
 object KindColors {
-    val video = KindColor(Color(0xFF3373D1), Color(0xFF142238))
-    val audio = KindColor(Color(0xFF34C46F), Color(0xFF12301C))
-    val image = KindColor(Color(0xFF9F63D6), Color(0xFF2A1E34))
-    val text = KindColor(Color(0xFFCF5A99), Color(0xFF321C29))
-    val filter = KindColor(Color(0xFF6D63E8), Color(0xFF23204A))
-    val effect = KindColor(Color(0xFFF2674F), Color(0xFF3D1913))
-    val adjustment = KindColor(Color(0xFFD153E0), Color(0xFF36173B))
-    val transition = KindColor(Color(0xFF8FC23A), Color(0xFF24300F))
-    val shape = KindColor(Color(0xFFD4A24B), Color(0xFF3A2D14))
+    val video = KindColor(Color(0xFF5BBFA0), Color(0xFF224D40))
+    val audio = KindColor(Color(0xFF8C887E), Color(0xFF3B3935))
+    val image = KindColor(Color(0xFF8A72C8), Color(0xFF31264D))
+    val text = KindColor(Color(0xFFC9658F), Color(0xFF4D2335))
+    val filter = KindColor(Color(0xFF5B7FD1), Color(0xFF203052))
+    val effect = KindColor(Color(0xFFD9725B), Color(0xFF4F281F))
+    val adjustment = KindColor(Color(0xFFA864B8), Color(0xFF3D2245))
+    val transition = KindColor(Color(0xFF6AB88A), Color(0xFF224230))
+    val shape = KindColor(Color(0xFFC9A04B), Color(0xFF4A3B1B))
 
     fun of(kind: ClipKind): KindColor = when (kind) {
         ClipKind.Video -> video
@@ -125,20 +125,20 @@ object Spacing {
     val xxl = 32.dp
 }
 
-/** Corner radii. */
+/** Generous tactile clay corner radii. */
 object Radii {
-    val xs = 4.dp
-    val sm = 6.dp
-    val md = 10.dp
-    val lg = 14.dp
-    val xl = 20.dp
+    val xs = 6.dp
+    val sm = 10.dp
+    val md = 14.dp
+    val lg = 20.dp
+    val xl = 28.dp
 }
 
 /** The editor's fixed measurements (MOBILE_DESIGN.md). */
 object Dimens {
-    val topBar = 48.dp
-    val transport = 44.dp
-    val toolbar = 72.dp
+    val topBar = 52.dp
+    val transport = 48.dp
+    val toolbar = 74.dp
     val mainTrack = 56.dp
     val overlayLane = 32.dp
     val emptyLane = 20.dp
@@ -187,16 +187,16 @@ private val shapes = Shapes(
 @Composable
 fun ConcatTheme(content: @Composable () -> Unit) {
     MaterialTheme(
-        colorScheme = darkColorScheme(
+        colorScheme = lightColorScheme(
             primary = ConcatColors.accent,
             onPrimary = ConcatColors.onAccent,
             primaryContainer = ConcatColors.accentSoft,
-            onPrimaryContainer = ConcatColors.accent,
-            secondary = ConcatColors.accent,
-            onSecondary = ConcatColors.onAccent,
-            secondaryContainer = ConcatColors.raised,
+            onPrimaryContainer = ConcatColors.onAccent,
+            secondary = ConcatColors.raised,
+            onSecondary = ConcatColors.fg,
+            secondaryContainer = ConcatColors.launchField,
             onSecondaryContainer = ConcatColors.fg,
-            tertiary = ConcatColors.accent,
+            tertiary = ConcatColors.green,
             background = ConcatColors.page,
             onBackground = ConcatColors.fg,
             surface = ConcatColors.launchPanel,
@@ -211,6 +211,7 @@ fun ConcatTheme(content: @Composable () -> Unit) {
             outline = ConcatColors.lineStrong,
             outlineVariant = ConcatColors.line,
             error = ConcatColors.danger,
+            onError = Color.White,
         ),
         typography = typography,
         shapes = shapes,
