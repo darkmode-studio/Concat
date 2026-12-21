@@ -90,12 +90,12 @@ private fun colorMatrixFor(pkg: PackageInfo): ColorMatrix {
 
     fun setBrightnessContrast(brightness: Float, contrast: Float) {
         val t = (-0.5f * contrast + 0.5f) * 255f + brightness * 255f
-        matrix.set(floatArrayOf(
+        matrix.set(ColorMatrix(floatArrayOf(
             contrast, 0f, 0f, 0f, t,
             0f, contrast, 0f, 0f, t,
             0f, 0f, contrast, 0f, t,
             0f, 0f, 0f, 1f, 0f,
-        ))
+        )))
     }
 
     fun multiplyTint(r: Float, g: Float, b: Float, addR: Float = 0f, addG: Float = 0f, addB: Float = 0f) {
