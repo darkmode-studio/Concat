@@ -265,7 +265,19 @@ fun CaptionsSheet(captions: CaptionsViewModel, editor: EditorViewModel, preferCl
             Modifier.fillMaxWidth().padding(horizontal = 16.dp).imePadding(),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            ui.error?.let { Text(it, color = ConcatColors.warn, fontSize = 12.sp) }
+            ui.error?.let { msg ->
+                val englishOnlySelected = models.info.transcribers.firstOrNull { it.id == ui.model }?.englishOnly == true
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text(msg, color = ConcatColors.danger, fontSize = 12.sp)
+                    if (englishOnlySelected) {
+                        Text(
+                            "Tip: The selected model is English-only. Download a Multilingual model below for Malayalam or mixed speech.",
+                            color = ConcatColors.fgMuted,
+                            fontSize = 11.sp,
+                        )
+                    }
+                }
+            }
             when (ui.step) {
                 CaptionsStep.Setup -> Column(
                     Modifier.heightIn(max = 520.dp).verticalScroll(rememberScrollState()),
@@ -276,7 +288,7 @@ fun CaptionsSheet(captions: CaptionsViewModel, editor: EditorViewModel, preferCl
                     } else {
                         SectionLabel(stringResource(R.string.phoneCaptions_clip))
                         ChoiceChips(sound.map { it.id }, ui.clipId ?: "", { id ->
-                            val clip = sound.first { it.id == id }
+                            val clip = sound.firstOrNull { it.id == id } ?: return@ChoiceChips id
                             stringResource(R.string.phoneCaptions_clipAt, clip.name.ifBlank { clip.kind.name }.take(18), timecode(clip.start, view?.fps ?: 30.0))
                         }, captions::chooseClip)
                     }
@@ -285,14 +297,14 @@ fun CaptionsSheet(captions: CaptionsViewModel, editor: EditorViewModel, preferCl
                     val englishOnly = models.info.transcribers.firstOrNull { it.id == ui.model }?.englishOnly == true
                     if (!englishOnly) {
                         SectionLabel(stringResource(R.string.common_language))
-                        ChoiceChips(CAPTION_LANGUAGES, CAPTION_LANGUAGES.first { it.first == ui.language }, { stringResource(it.second) }) {
+                        ChoiceChips(CAPTION_LANGUAGES, CAPTION_LANGUAGES.firstOrNull { it.first == ui.language } ?: CAPTION_LANGUAGES.first(), { stringResource(it.second) }) {
                             captions.chooseLanguage(it.first)
                         }
                     }
                     SectionLabel(stringResource(R.string.textPanel_style))
                     CaptionStyleCards(ui.styles, ui.style, captions::chooseStyle)
                     SectionLabel(stringResource(R.string.captions_wordsOnScreen))
-                    ChoiceChips(CAPTION_LAYOUTS, CAPTION_LAYOUTS.first { it.first == ui.layout }, { stringResource(it.second) }) { captions.chooseLayout(it.first) }
+                    ChoiceChips(CAPTION_LAYOUTS, CAPTION_LAYOUTS.firstOrNull { it.first == ui.layout } ?: CAPTION_LAYOUTS.first(), { stringResource(it.second) }) { captions.chooseLayout(it.first) }
                     Button(
                         onClick = captions::transcribe,
                         enabled = ui.clipId != null && models.info.transcribers.any { it.id == ui.model && it.downloaded },
