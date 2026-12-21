@@ -84,11 +84,16 @@ import org.json.JSONObject
 
 /** The languages offered; null is "find it by ear". */
 val CAPTION_LANGUAGES: List<Pair<String?, Int>> = listOf(
-    null to R.string.common_auto, "en" to R.string.phoneCaptions_english, "es" to R.string.speech_spanish, "fr" to R.string.speech_french,
-    "de" to R.string.phoneCaptions_german, "pt" to R.string.speech_portuguese, "it" to R.string.speech_italian, "nl" to R.string.phoneCaptions_dutch,
-    "ar" to R.string.phoneCaptions_arabic, "hi" to R.string.speech_hindi, "ur" to R.string.phoneCaptions_urdu, "tr" to R.string.phoneCaptions_turkish,
-    "ru" to R.string.phoneCaptions_russian, "ja" to R.string.speech_japanese, "ko" to R.string.phoneCaptions_korean, "zh" to R.string.speech_chinese,
+    null to R.string.common_auto, "en" to R.string.phoneCaptions_english, "ml" to 0, "hi" to R.string.speech_hindi,
+    "es" to R.string.speech_spanish, "fr" to R.string.speech_french, "de" to R.string.phoneCaptions_german, "pt" to R.string.speech_portuguese,
+    "it" to R.string.speech_italian, "nl" to R.string.phoneCaptions_dutch, "ar" to R.string.phoneCaptions_arabic, "ur" to R.string.phoneCaptions_urdu,
+    "tr" to R.string.phoneCaptions_turkish, "ru" to R.string.phoneCaptions_russian, "ja" to R.string.speech_japanese, "ko" to R.string.phoneCaptions_korean,
+    "zh" to R.string.speech_chinese,
 )
+
+@Composable
+private fun captionLanguageLabel(entry: Pair<String?, Int>): String =
+    if (entry.first == "ml") "Malayalam (മലയാളം)" else stringResource(entry.second)
 
 enum class CaptionsStep { Setup, Hearing, Review }
 
@@ -297,11 +302,31 @@ fun CaptionsSheet(captions: CaptionsViewModel, editor: EditorViewModel, preferCl
                     val englishOnly = models.info.transcribers.firstOrNull { it.id == ui.model }?.englishOnly == true
                     if (!englishOnly) {
                         SectionLabel(stringResource(R.string.common_language))
-                        ChoiceChips(CAPTION_LANGUAGES, CAPTION_LANGUAGES.firstOrNull { it.first == ui.language } ?: CAPTION_LANGUAGES.first(), { stringResource(it.second) }) {
+                        ChoiceChips(CAPTION_LANGUAGES, CAPTION_LANGUAGES.firstOrNull { it.first == ui.language } ?: CAPTION_LANGUAGES.first(), { captionLanguageLabel(it) }) {
                             captions.chooseLanguage(it.first)
                         }
                     }
                     SectionLabel(stringResource(R.string.textPanel_style))
+                    Row(
+                        Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        CapCutPresets.captionStyles.forEach { preset ->
+                            Box(
+                                Modifier
+                                    .clip(RoundedCornerShape(10.dp))
+                                    .background(if (preset.plateColor.alpha > 0f) preset.plateColor else ConcatColors.launchRaised)
+                                    .border(1.dp, ConcatColors.lineStrong, RoundedCornerShape(10.dp))
+                                    .padding(horizontal = 10.dp, vertical = 6.dp),
+                            ) {
+                                Text(
+                                    preset.label,
+                                    color = if (preset.plateColor.alpha > 0f) preset.textColor else ConcatColors.fg,
+                                    fontSize = 11.sp,
+                                )
+                            }
+                        }
+                    }
                     CaptionStyleCards(ui.styles, ui.style, captions::chooseStyle)
                     SectionLabel(stringResource(R.string.captions_wordsOnScreen))
                     ChoiceChips(CAPTION_LAYOUTS, CAPTION_LAYOUTS.firstOrNull { it.first == ui.layout } ?: CAPTION_LAYOUTS.first(), { stringResource(it.second) }) { captions.chooseLayout(it.first) }
