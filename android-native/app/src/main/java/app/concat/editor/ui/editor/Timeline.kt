@@ -972,12 +972,12 @@ private fun DrawScope.drawMainExtras(
         val s = CUT_BUTTON.toPx()
         val has = transitions.any { it.start <= b.start + 1e-3 && it.end >= b.start - 1e-3 }
         drawRoundRect(
-            if (has) ConcatColors.accent else Color.White,
+            if (has) ConcatColors.accent else ConcatColors.launchRaised,
             Offset(cx - s / 2, main.centre - s / 2),
             Size(s, s),
             CornerRadius(5.dp.toPx()),
         )
-        drawRoundRect(ConcatColors.page.copy(alpha = 0.5f), Offset(cx - s / 2, main.centre - s / 2), Size(s, s), CornerRadius(5.dp.toPx()), style = Stroke(1.dp.toPx()))
+        drawRoundRect(ConcatColors.lineStrong, Offset(cx - s / 2, main.centre - s / 2), Size(s, s), CornerRadius(5.dp.toPx()), style = Stroke(1.dp.toPx()))
         val g = 14.dp.toPx()
         glyph(glyphs.transition, Offset(cx - g / 2, main.centre - g / 2), g, ConcatColors.onAccent)
     }
@@ -987,9 +987,10 @@ private fun DrawScope.drawMainExtras(
     val plusLeft = x(end) + 12.dp.toPx()
     if (plusLeft < size.width) {
         val s = PLUS.toPx()
-        drawRoundRect(Color.White, Offset(plusLeft, main.centre - s / 2), Size(s, s), CornerRadius(8.dp.toPx()))
+        drawRoundRect(ConcatColors.accent, Offset(plusLeft, main.centre - s / 2), Size(s, s), CornerRadius(10.dp.toPx()))
+        drawRoundRect(ConcatColors.lineStrong, Offset(plusLeft, main.centre - s / 2), Size(s, s), CornerRadius(10.dp.toPx()), style = Stroke(1.dp.toPx()))
         val g = 22.dp.toPx()
-        glyph(glyphs.plus, Offset(plusLeft + (s - g) / 2, main.centre - g / 2), g, ConcatColors.page)
+        glyph(glyphs.plus, Offset(plusLeft + (s - g) / 2, main.centre - g / 2), g, ConcatColors.onAccent)
         if (clips.isEmpty()) {
             val hint = measurer.measure(words.addMedia, TextStyle(color = ConcatColors.fgMuted, fontSize = 13.sp, fontFamily = Inter))
             val hx = plusLeft + s + 10.dp.toPx()
