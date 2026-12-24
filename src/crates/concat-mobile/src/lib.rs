@@ -26,6 +26,7 @@ use concat_host::Session;
 use concat_host::playback::{ClipSpec, Playback, PlaybackEvents};
 
 mod api;
+mod compute_fx;
 mod gpu_guard;
 mod preview;
 mod render;
