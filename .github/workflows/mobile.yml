@@ -237,7 +237,7 @@ jobs:
       # the environment and never the command line, and the keystore is
       # removed once the signature is on. apksigner replaces the run's
       # signature rather than adding to it. A release with no key set keeps
-      # the run's key and says so in the run's annotations.
+      # No transient release signer is accepted.
       #
       # apksigner is told everything it would otherwise stop and ask for:
       # which key (ANDROID_KEY_ALIAS, or the keystore's first alias, which
@@ -251,33 +251,31 @@ jobs:
           KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE }}
           KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
-          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD || secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          EXPECTED_CERT: ${{ vars.ANDROID_RELEASE_CERT_SHA256 }}
         run: |
           set -euo pipefail
-          if [ -z "$KEYSTORE_B64" ]; then
-            echo "::warning::ANDROID_KEYSTORE is not set; the APK keeps the key made for this run"
-            exit 0
-          fi
-          keystore=$RUNNER_TEMP/release.keystore
-          echo "$KEYSTORE_B64" | base64 --decode > "$keystore"
-          alias=$KEY_ALIAS
-          if [ -z "$alias" ]; then
-            alias=$(keytool -list -keystore "$keystore" -storepass:env KEYSTORE_PASSWORD 2>/dev/null \
-              | awk -F, '/PrivateKeyEntry/ { print $1; exit }')
-            if [ -z "$alias" ]; then
-              rm -f "$keystore"
-              echo "::error::the keystore holds no private key, or its password is wrong; set ANDROID_KEY_ALIAS"
-              exit 1
-            fi
-            echo "ANDROID_KEY_ALIAS is not set; signing with the keystore's first key, $alias"
-          fi
+          for value in KEYSTORE_B64 KEYSTORE_PASSWORD KEY_ALIAS KEY_PASSWORD EXPECTED_CERT; do
+            [[ -n "${!value:-}" ]] || { echo "::error::Missing signing configuration: $value"; exit 1; }
+          done
+          expected="$(printf '%s' "$EXPECTED_CERT" | tr -d ': ' | tr '[:upper:]' '[:lower:]')"
+          [[ "$expected" =~ ^[0-9a-f]{64}$ ]]
+          keystore="$RUNNER_TEMP/release.keystore"
+          trap 'rm -f "$keystore"' EXIT
+          umask 077
+          printf '%s' "$KEYSTORE_B64" | base64 --decode > "$keystore"
+          alias="$KEY_ALIAS"
+          actual="$(keytool -exportcert -keystore "$keystore" -alias "$alias" -storepass:env KEYSTORE_PASSWORD | sha256sum | cut -d' ' -f1)"
+          [[ "$actual" == "$expected" ]] || { echo "::error::Wrong permanent certificate"; exit 1; }
           sdk=${ANDROID_HOME:-$ANDROID_SDK_ROOT}
           tools=$(find "$sdk/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)
           apk=$APK
           "$tools/apksigner" sign --ks "$keystore" --ks-pass env:KEYSTORE_PASSWORD \
             --ks-key-alias "$alias" --key-pass env:KEY_PASSWORD "$apk" < /dev/null
           rm -f "$keystore"
-          "$tools/apksigner" verify --print-certs "$apk"
+          actual="$("$tools/apksigner" verify --print-certs "$apk" | sed -n 's/^Signer #[0-9]* certificate SHA-256 digest: //p' | tr '[:upper:]' '[:lower:]')"
+          [[ "$actual" == "$expected" ]] || { echo "::error::APK certificate mismatch"; exit 1; }
+          echo "Verified permanent signer"
 
       # The engine's library as the linker made it, with its symbol table:
       # what a trace's offsets are looked up in, by the BuildId the trace
@@ -375,7 +373,7 @@ jobs:
           if-no-files-found: error
 
       - name: Publish ci-latest release APK
-        if: ((github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch') && matrix.ship
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && matrix.ship
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ci-latest
